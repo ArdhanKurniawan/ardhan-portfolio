@@ -91,3 +91,41 @@ commit was [`def137b`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commi
 Screenshots are kept locally. The custom 404 was verified in static preview.
 GitHub Pages production behavior remains unverified and no deployment has
 taken place.
+
+## Task 04 — Homepage
+
+Local implementation is on `feature/task-04-homepage` from `testing`
+at `def137b`. The Task 04 checkbox stays open until review and merge.
+
+- The Home page uses the approved desktop and mobile Home frames. It retains
+  the hero, desktop summary panel, three accent-topped cards, additional
+  project links, experience summary, and closing contact panel. The layout
+  lets the approved copy wrap naturally at narrow widths.
+- Professional wording follows the owner-approved brief and this plan.
+  Delovery and Meme Florist are presented as one employer. The homepage
+  contains no availability claim, performance metrics, or downloadable CV.
+  An approved PDF cleared for publication was not available.
+- The hero CTA jumps to the curated project list. The featured cards link to
+  [Courier Route Planner](https://github.com/ArdhanKurniawan/courier-route-planner),
+  [Burjo Tama](https://github.com/ArdhanKurniawan/burjo-tama), and
+  [Memory Match — Periodic Elements](https://github.com/ArdhanKurniawan/game-table-periodic-sederhana).
+  The additional links point to the
+  [Distributed Systems Practicum](https://github.com/ArdhanKurniawan/sistem-terdistribusi-usm)
+  and [IoT Temperature & Humidity Monitor](https://github.com/ArdhanKurniawan/TA-IoT-USM).
+  The five repositories are public. Their READMEs support the descriptions.
+- The contact CTA uses the approved public email. About and Projects remain
+  as shipped in Task 03. Case study and CV links can be added when those
+  tasks deliver their destinations and assets.
+- Chrome QA covers Light and Dark at 320, 360, 390, 768, 1024, and 1440 px.
+  The checks cover wrapping, card layout, skip and project links, keyboard
+  focus, the mobile menu, reduced motion, and the shared theme.
+  The static preview at `/ardhan-portfolio/` loaded all authored assets and
+  reported no runtime exceptions or third-party requests. The saved dark
+  theme applied at 12.8 ms before the measured first paint at 40 ms.
+- `npm run verify` passed on Node 24.24.0 and npm 11.6.2. Prettier and ESLint
+  passed, Astro reported zero diagnostics, all nine Node tests passed, and
+  the static build produced the same four routes. No package or lockfile
+  changes were needed.
+
+Four full-page screenshots are kept locally. Remote CI and deployment remain
+pending.

@@ -1,0 +1,16 @@
+---
+interface Props {
+  href: string;
+  arrow: "↓" | "↗";
+}
+
+const { href, arrow } = Astro.props;
+---
+
+<a
+  href={href}
+  class="inline-flex min-h-[49px] items-center justify-center gap-2 rounded-control bg-accent px-5 py-3 text-sm font-semibold text-on-accent hover:bg-accent-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-safe:transition-[background-color] motion-safe:duration-150 sm:min-h-[52px]"
+>
+  <slot />
+  <span aria-hidden="true">{arrow}</span>
+</a>
