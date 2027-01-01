@@ -1,4 +1,5 @@
 ---
+import { profile } from "../../data/profile";
 import HomeCta from "./HomeCta.astro";
 
 interface Props {
@@ -13,14 +14,13 @@ const { projectCount } = Astro.props;
     id="home-heading"
     class="max-w-5xl text-[length:clamp(2.25rem,11vw,2.6875rem)] leading-[1.1] font-bold tracking-tight text-pretty sm:text-5xl lg:text-6xl"
   >
-    Hi, I'm Ardhan Kurniawan.
+    Hi, I'm {profile.name}.
   </h1>
   <p class="mt-4 max-w-4xl text-2xl leading-tight font-semibold text-muted lg:text-[2.4375rem]">
-    Web Developer / Backend Developer
+    {profile.positioning}
   </p>
   <p class="mt-6 max-w-2xl text-base text-muted sm:text-lg lg:text-xl">
-    I build and maintain web applications, with a focus on backend development,
-    API integrations, security, and performance.
+    {profile.summary}
   </p>
 
   <div class="mt-8 flex flex-col items-stretch gap-6 sm:flex-row sm:items-center sm:justify-between">

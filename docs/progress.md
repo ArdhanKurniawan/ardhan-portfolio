@@ -134,3 +134,48 @@ commit was [`0a8e448`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commi
 Four full-page screenshots are kept locally. The CV download is deferred
 to Task 09 until an approved public PDF is available. Production has not
 been deployed.
+
+## Task 05 — About, Skills & Experience
+
+Local implementation is on `feature/task-05-about-experience` from
+`testing` at `0a8e448`. The Task 05 checkbox stays open until review and merge.
+
+- The About page follows the approved desktop and mobile frames in both
+  palettes. It retains the professional introduction, three accent-sided
+  focus cards, education, and skills. The requested experience timeline
+  and skill groups extend the layout in normal document flow.
+- Home and About share the same profile, role and employer wording.
+  Delovery is one employer with Meme Florist as its former name. The
+  March–June 2022 internship and the subsequent part-time and probation
+  phases are listed separately from the full-time role. The About page
+  uses 2023 for the full-time start, without assigning an exact month or
+  transition end date. The earlier internship appears separately with
+  its owner-supplied May–December 2021 dates.
+- The owner-provided Task 05 brief and AP-2027-MVP-001 support the role,
+  employer and education details. Informatics at Universitas Semarang
+  remains in progress from September 2023. The earlier education entry
+  uses only the supplied institution and dates. The approved Master CV
+  was not located in the available sources, so the page omits CCNA,
+  the LKS award, and precise transition dates that could not be verified.
+- The skills list uses evidence from the approved brief, the
+  [Burjo Tama repository](https://github.com/ArdhanKurniawan/burjo-tama#readme),
+  the [Memory Match repository](https://github.com/ArdhanKurniawan/game-table-periodic-sederhana#readme),
+  and the portfolio's Git and GitHub Actions workflow.
+- Two focused tests protect the employment-stage distinction, shared
+  employer data, and the in-progress education status.
+- Chrome QA covers Light and Dark at 320, 360, 390, 768, 1024, and 1440 px.
+  The checks include timeline order, date and skill wrapping, skip link,
+  active About navigation, menu Escape, the Experience fragment, reduced
+  motion, and theme persistence across routes and reloads.
+- The static preview returned HTTP 200 for `/ardhan-portfolio/about/`,
+  loaded the base-prefixed Inter font, and reported zero runtime exceptions,
+  failed authored assets, or third-party requests. The saved dark theme
+  applied at 16.2 ms before the measured first paint at 44 ms.
+- Measured contrast ratios in Light / Dark were 17.06 / 17.88 for the
+  heading, 7.58 / 7.50 for focus-card body text, and 4.94 / 7.36 for the
+  active About link.
+- `npm run verify` passed on Node 24.24.0 and npm 11.6.2. Prettier and
+  ESLint passed, Astro reported zero diagnostics, all 11 Node tests passed,
+  and the build produced the same four static pages.
+
+Four screenshots are kept locally. Remote CI and deployment remain pending.
