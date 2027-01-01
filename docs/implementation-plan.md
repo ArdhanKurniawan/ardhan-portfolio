@@ -409,7 +409,7 @@ Recommended npm scripts (names contractual; implementations may vary):
 ### Task status checklist
 
 - [x] 01 — Repository & Astro Foundation
-- [ ] 02 — Visual Tokens & Theme Engine
+- [x] 02 — Visual Tokens & Theme Engine
 - [ ] 03 — Shared Layout & Responsive Navigation
 - [ ] 04 — Homepage
 - [ ] 05 — About, Skills & Experience

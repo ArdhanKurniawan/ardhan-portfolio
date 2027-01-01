@@ -26,10 +26,13 @@ Public hosting remains pending.
 
 ## Task 02 — Visual Tokens & Theme Engine
 
-Local implementation on `feature/task-02-theme-engine` starts from
-`testing` at `1a1fc3f`. Task 02 stays unchecked until review and merge to
-`testing`.
+Task 02 is complete. [PR #3](https://github.com/ArdhanKurniawan/ardhan-portfolio/pull/3)
+merged into `testing` on 2027-01-01. The PR head was `272af88` and the merge
+commit was [`9b110a2`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commit/9b110a2285d057528888656a1e91cbe24aa5ae7a).
 
+- [PR CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53123860833)
+  passed on `272af88`. [Post-merge CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53124069093)
+  passed on `testing` at `9b110a2`.
 - The placeholder homepage uses the approved slate and blue palette. The theme
   control has native System, Light, and Dark choices. Only explicit choices
   are written to local storage. System tracks the OS preference.
@@ -48,5 +51,5 @@ Local implementation on `feature/task-02-theme-engine` starts from
   5.17 / 7.02 for the control text, and 5.17 / 6.51 for the focus outline
   against its surrounding surface.
 
-Cross-route persistence remains to be verified when a second route is
-available. GitHub Actions for Task 02 and deployment remain pending.
+Task 02 had one route, so its original browser run verified reload persistence.
+Cross-route verification belongs to Task 03. Public hosting remains pending.
