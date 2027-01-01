@@ -48,3 +48,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
 }
+
+.site-container {
+  width: min(calc(100% - 44px), 1216px);
+  margin-inline: auto;
+}
