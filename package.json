@@ -11,9 +11,10 @@
     "check": "astro check",
     "lint": "eslint .",
     "format:check": "prettier --check .",
+    "test:unit": "node --test",
     "build": "astro build",
     "preview": "astro preview",
-    "verify": "npm run format:check && npm run lint && npm run check && npm run build"
+    "verify": "npm run format:check && npm run lint && npm run check && npm run test:unit && npm run build"
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
