@@ -1,0 +1,52 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { withBase } from "../lib/paths";
+import themeScript from "../scripts/theme.js?raw";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+  noIndex?: boolean;
+}
+
+const { title, description, noIndex = false } = Astro.props;
+const canonical = new URL(
+  withBase(import.meta.env.BASE_URL, Astro.url.pathname),
+  Astro.site,
+);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline set:html={themeScript} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noIndex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <link rel="canonical" href={canonical} />
+    )}
+  </head>
+  <body class="flex min-h-screen flex-col bg-canvas font-sans text-foreground">
+    <a
+      href="#main-content"
+      class="sr-only rounded-control bg-accent px-4 py-2 text-on-accent focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10 focus:outline-2 focus:outline-offset-2 focus:outline-accent"
+    >
+      Skip to content
+    </a>
+    <Header />
+    <main
+      id="main-content"
+      tabindex="-1"
+      class="site-container flex-1 py-12 sm:py-16"
+    >
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

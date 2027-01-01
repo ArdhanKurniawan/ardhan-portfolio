@@ -1,27 +1,11 @@
 ---
-import ThemeControl from "../components/ThemeControl.astro";
-import themeScript from "../scripts/theme.js?raw";
-import "../styles/global.css";
-
-const canonicalUrl = new URL(import.meta.env.BASE_URL, Astro.site);
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <script is:inline set:html={themeScript} />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Ardhan Portfolio 2027</title>
-    <link rel="canonical" href={canonicalUrl} />
-  </head>
-  <body class="min-h-screen bg-canvas font-sans text-foreground">
-    <main class="mx-auto max-w-3xl px-6 py-12 sm:py-16">
-      <h1 class="text-3xl font-semibold">Ardhan Portfolio 2027</h1>
-      <p class="mt-3 text-muted">This portfolio is under development.</p>
-      <div class="mt-8 rounded-panel border border-border bg-surface p-4">
-        <ThemeControl />
-      </div>
-    </main>
-  </body>
-</html>
+<BaseLayout
+  title="Ardhan Portfolio 2027"
+  description="Ardhan Kurniawan's portfolio website."
+>
+  <h1 class="text-3xl font-semibold">Ardhan Portfolio 2027</h1>
+  <p class="mt-3 text-muted">This portfolio is under development.</p>
+</BaseLayout>

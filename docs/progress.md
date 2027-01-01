@@ -26,10 +26,13 @@ Public hosting remains pending.
 
 ## Task 02 — Visual Tokens & Theme Engine
 
-Local implementation on `feature/task-02-theme-engine` starts from
-`testing` at `1a1fc3f`. Task 02 stays unchecked until review and merge to
-`testing`.
+Task 02 is complete. [PR #3](https://github.com/ArdhanKurniawan/ardhan-portfolio/pull/3)
+merged into `testing` on 2027-01-01. The PR head was `272af88` and the merge
+commit was [`9b110a2`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commit/9b110a2285d057528888656a1e91cbe24aa5ae7a).
 
+- [PR CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53123860833)
+  passed on `272af88`. [Post-merge CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53124069093)
+  passed on `testing` at `9b110a2`.
 - The placeholder homepage uses the approved slate and blue palette. The theme
   control has native System, Light, and Dark choices. Only explicit choices
   are written to local storage. System tracks the OS preference.
@@ -48,5 +51,37 @@ Local implementation on `feature/task-02-theme-engine` starts from
   5.17 / 7.02 for the control text, and 5.17 / 6.51 for the focus outline
   against its surrounding surface.
 
-Cross-route persistence remains to be verified when a second route is
-available. GitHub Actions for Task 02 and deployment remain pending.
+Task 02 had one route, so its original browser run verified reload persistence.
+Cross-route verification belongs to Task 03. Public hosting remains pending.
+
+## Task 03 — Shared Layout & Responsive Navigation
+
+Local implementation is on `feature/task-03-shared-layout` from `testing`
+at `9b110a2`. The Task 03 checkbox remains open until review and merge.
+
+- Home, About, Projects, and the 404 fallback share the same Astro layout,
+  theme bootstrap, header, footer, landmarks, and skip link. About and
+  Projects contain placeholders. Experience links to an anchor on About.
+- The responsive disclosure follows the approved Home navigation and uses
+  native links and a button with `aria-expanded` and `aria-controls`.
+  It closes on Escape, link activation, outside click, focus leaving the
+  header, or switching to the desktop layout. Mobile footer links stay
+  available beneath the shared shell.
+- The central URL helper keeps route links and canonical URLs under
+  `/ardhan-portfolio/`. The static 404 uses the same shell, a base-safe
+  Home link, and `noindex`.
+- `npm run verify` passed on Node 24.24.0 and npm 11.6.2. Astro check reported
+  zero errors, warnings, or hints. All nine Node tests passed, including the
+  five Task 02 theme tests and four navigation and URL tests.
+- Chrome verification covers 320, 360, 390, 768, 1024, and 1440 px, Tab and
+  Enter navigation, Space and Escape, the skip link, the active page link,
+  the Experience fragment, and footer flow with short and long content.
+  Light, Dark, and System were verified across real routes and reloads, with
+  OS changes and invalid or blocked storage. A saved dark theme was applied
+  at 17.4 ms before the measured first paint at 32 ms.
+- The static preview served Home, About, and Projects with HTTP 200 under
+  `/ardhan-portfolio/`. An unknown route returned the custom HTTP 404.
+  Inter loaded from a base-prefixed local asset. Chrome reported no runtime
+  exceptions or third-party requests.
+
+Screenshots are kept locally. Remote CI and deployment remain pending.
