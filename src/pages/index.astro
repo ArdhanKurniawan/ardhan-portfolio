@@ -1,11 +1,46 @@
 ---
+import FeaturedProjects from "../components/home/FeaturedProjects.astro";
+import HomeCta from "../components/home/HomeCta.astro";
+import HomeHero from "../components/home/HomeHero.astro";
+import { additionalProjects, featuredProjects } from "../data/home-projects";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Ardhan Portfolio 2027"
-  description="Ardhan Kurniawan's portfolio website."
+  title="Ardhan Kurniawan | Web Developer / Backend Developer"
+  description="Ardhan Kurniawan's web development experience and selected academic projects."
 >
-  <h1 class="text-3xl font-semibold">Ardhan Portfolio 2027</h1>
-  <p class="mt-3 text-muted">This portfolio is under development.</p>
+  <HomeHero
+    projectCount={featuredProjects.length + additionalProjects.length}
+  />
+  <FeaturedProjects />
+
+  <section aria-labelledby="home-experience" class="pt-10 sm:pt-12">
+    <h2
+      id="home-experience"
+      class="text-3xl font-bold tracking-tight sm:text-4xl"
+    >
+      Web development experience
+    </h2>
+    <p class="mt-4 max-w-4xl text-muted sm:text-lg">
+      At Delovery (formerly Meme Florist), I work on PHP applications using
+      CodeIgniter 3 and MySQL. My experience includes REST APIs, ERP and payment
+      integrations, and work on application security and performance.
+    </p>
+  </section>
+
+  <section
+    aria-labelledby="home-contact"
+    class="mt-12 grid gap-5 rounded-panel bg-surface p-6 sm:mt-16 sm:grid-cols-[1fr_auto] sm:items-center sm:p-8"
+  >
+    <div>
+      <h2 id="home-contact" class="text-2xl font-bold sm:text-3xl">
+        Get in touch
+      </h2>
+      <p class="mt-2 text-muted">Email me about my work or projects.</p>
+    </div>
+    <HomeCta href="mailto:ardhnkur@gmail.com" arrow="↗">
+      Email Ardhan
+    </HomeCta>
+  </section>
 </BaseLayout>
