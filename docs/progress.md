@@ -94,9 +94,13 @@ taken place.
 
 ## Task 04 — Homepage
 
-Local implementation is on `feature/task-04-homepage` from `testing`
-at `def137b`. The Task 04 checkbox stays open until review and merge.
+Task 04 is complete. [PR #5](https://github.com/ArdhanKurniawan/ardhan-portfolio/pull/5)
+merged into `testing` on 2027-01-01. The PR head was `6c7038e` and the merge
+commit was [`0a8e448`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commit/0a8e448b937e7aaca56d38fe4900797055cb4ace).
 
+- [PR CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53127947938)
+  passed on `6c7038e`. [Post-merge CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53128210457)
+  passed on `testing` at `0a8e448`.
 - The Home page uses the approved desktop and mobile Home frames. It retains
   the hero, desktop summary panel, three accent-topped cards, additional
   project links, experience summary, and closing contact panel. The layout
@@ -127,5 +131,6 @@ at `def137b`. The Task 04 checkbox stays open until review and merge.
   the static build produced the same four routes. No package or lockfile
   changes were needed.
 
-Four full-page screenshots are kept locally. Remote CI and deployment remain
-pending.
+Four full-page screenshots are kept locally. The CV download is deferred
+to Task 09 until an approved public PDF is available. Production has not
+been deployed.
