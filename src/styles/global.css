@@ -1,1 +1,50 @@
 @import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  src: url("../assets/fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-foreground: var(--theme-foreground);
+  --color-muted: var(--theme-muted);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
+  --color-on-accent: var(--theme-on-accent);
+  --color-border: var(--theme-border);
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --radius-control: 10px;
+  --radius-panel: 14px;
+}
+
+:root {
+  color-scheme: light dark;
+  --slate-50: #f8fafc;
+  --slate-900: #0f172a;
+  --white: #ffffff;
+  --theme-canvas: light-dark(var(--slate-50), #0b1221);
+  --theme-surface: light-dark(var(--white), #131f32);
+  --theme-foreground: light-dark(var(--slate-900), var(--slate-50));
+  --theme-muted: light-dark(#475569, #9fb0c8);
+  --theme-accent: light-dark(#2563eb, #60a5fa);
+  --theme-border: light-dark(#e2e8f0, #27364d);
+  --theme-on-accent: light-dark(var(--white), var(--slate-900));
+  --theme-accent-hover: color-mix(
+    in srgb,
+    var(--theme-accent) 90%,
+    var(--theme-foreground)
+  );
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
