@@ -408,7 +408,7 @@ Recommended npm scripts (names contractual; implementations may vary):
 
 ### Task status checklist
 
-- [ ] 01 — Repository & Astro Foundation
+- [x] 01 — Repository & Astro Foundation
 - [ ] 02 — Visual Tokens & Theme Engine
 - [ ] 03 — Shared Layout & Responsive Navigation
 - [ ] 04 — Homepage
