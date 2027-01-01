@@ -56,9 +56,13 @@ Cross-route verification belongs to Task 03. Public hosting remains pending.
 
 ## Task 03 — Shared Layout & Responsive Navigation
 
-Local implementation is on `feature/task-03-shared-layout` from `testing`
-at `9b110a2`. The Task 03 checkbox remains open until review and merge.
+Task 03 is complete. [PR #4](https://github.com/ArdhanKurniawan/ardhan-portfolio/pull/4)
+merged into `testing` on 2027-01-01. The PR head was `e4021fe` and the merge
+commit was [`def137b`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commit/def137b6a84203dc062f986548390134133a2f56).
 
+- [PR CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53126222544)
+  passed on `e4021fe`. [Post-merge CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53126416046)
+  passed on `testing` at `def137b`.
 - Home, About, Projects, and the 404 fallback share the same Astro layout,
   theme bootstrap, header, footer, landmarks, and skip link. About and
   Projects contain placeholders. Experience links to an anchor on About.
@@ -84,4 +88,6 @@ at `9b110a2`. The Task 03 checkbox remains open until review and merge.
   Inter loaded from a base-prefixed local asset. Chrome reported no runtime
   exceptions or third-party requests.
 
-Screenshots are kept locally. Remote CI and deployment remain pending.
+Screenshots are kept locally. The custom 404 was verified in static preview.
+GitHub Pages production behavior remains unverified and no deployment has
+taken place.
