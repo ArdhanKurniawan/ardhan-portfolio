@@ -1,8 +1,10 @@
 ---
 import CareerDates from "../components/about/CareerDates.astro";
 import {
+  achievements,
   education,
   professionalFocus,
+  professionalTraining,
   skillGroups,
   workExperience,
 } from "../data/career";
@@ -12,7 +14,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <BaseLayout
   title={`About | ${profile.name}`}
-  description={`Professional experience, education, and skills of ${profile.name}.`}
+  description={`Professional experience, education, skills, and training of ${profile.name}.`}
 >
   <section aria-labelledby="about-heading" class="max-w-4xl lg:pt-3">
     <p class="text-xs font-semibold tracking-wide text-accent uppercase">
@@ -55,33 +57,38 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       Experience
     </h2>
     <ol role="list" class="mt-6 space-y-8 border-s border-border">
-      {workExperience.map(({ employer, phases }) => (
+      {workExperience.map(({ employer, phases, contributions }) => (
         <li class="relative ps-5 before:absolute before:-start-1 before:top-2 before:size-2 before:rounded-full before:bg-accent sm:ps-7">
           <h3 class="text-xl font-semibold sm:text-[1.4375rem]">
             {employer.name}
           </h3>
-          {"formerName" in employer && (
+          {employer.formerName && (
             <p class="mt-1 text-sm text-muted">
               Formerly {employer.formerName}
             </p>
           )}
           <ol role="list" class="mt-4 max-w-4xl space-y-5">
-            {phases.map((phase) => (
+            {phases.map(({ role, status, period }) => (
               <li>
                 <h4 class="font-semibold">
-                  {"role" in phase
-                    ? `${phase.role} · ${phase.status}`
-                    : phase.status}
+                  {status === "Internship" ? role : `${role} · ${status}`}
                 </h4>
-                <CareerDates period={phase.period} />
-                {"summary" in phase && (
-                  <p class="mt-2 text-sm text-muted sm:text-base">
-                    {phase.summary}
-                  </p>
-                )}
+                <CareerDates period={period} />
               </li>
             ))}
           </ol>
+          {contributions && (
+            <div class="mt-5 max-w-4xl">
+              <h4 class="font-semibold">
+                Selected Web Developer contributions
+              </h4>
+              <ul class="mt-2 list-disc space-y-1 ps-5 text-sm text-muted sm:text-base">
+                {contributions.map((contribution) => (
+                  <li>{contribution}</li>
+                ))}
+              </ul>
+            </div>
+          )}
         </li>
       ))}
     </ol>
@@ -129,5 +136,46 @@ import BaseLayout from "../layouts/BaseLayout.astro";
         </div>
       ))}
     </div>
+  </section>
+
+  <section aria-labelledby="training-heading" class="mt-12 sm:mt-16">
+    <h2
+      id="training-heading"
+      class="text-2xl font-bold tracking-tight sm:text-[2rem]"
+    >
+      Professional training
+    </h2>
+    <ul
+      role="list"
+      class="mt-5 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3"
+    >
+      {professionalTraining.map(({ title, provider, year }) => (
+        <li class="min-w-0 border-t border-border pt-4">
+          <h3 class="text-lg font-semibold">{title}</h3>
+          <p class="mt-1 text-sm text-muted sm:text-base">
+            {provider} · <time datetime={String(year)}>{year}</time>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="achievements-heading" class="mt-12 sm:mt-16">
+    <h2
+      id="achievements-heading"
+      class="text-2xl font-bold tracking-tight sm:text-[2rem]"
+    >
+      Achievements
+    </h2>
+    <ul role="list" class="mt-5 space-y-6">
+      {achievements.map(({ title, event, year }) => (
+        <li>
+          <h3 class="text-lg font-semibold">{title}</h3>
+          <p class="mt-1 text-sm text-muted sm:text-base">
+            {event} · <time datetime={String(year)}>{year}</time>
+          </p>
+        </li>
+      ))}
+    </ul>
   </section>
 </BaseLayout>

@@ -11,15 +11,15 @@ export interface CareerPeriod {
 }
 
 interface ExperiencePhase {
-  role?: string;
+  role: string;
   status: "Full-time" | "Part-time and probation" | "Internship";
   period: CareerPeriod;
-  summary?: string;
 }
 
 interface EmployerExperience {
   employer: { name: string; formerName?: string };
   phases: readonly ExperiencePhase[];
+  contributions?: readonly string[];
 }
 
 interface EducationEntry {
@@ -32,6 +32,21 @@ interface SkillGroup {
   title: string;
   skills: readonly string[];
 }
+
+interface TrainingCourse {
+  title: string;
+  provider: string;
+  year: number;
+}
+
+interface Achievement {
+  title: string;
+  event: string;
+  year: number;
+}
+
+const fullTimeStart = { dateTime: "2023-04", label: "April 2023" };
+const employmentTransition = { dateTime: "2022-06", label: "June 2022" };
 
 export const professionalFocus = [
   {
@@ -51,35 +66,43 @@ export const professionalFocus = [
   },
 ] as const;
 
-export const workExperience = [
+export const workExperience: readonly EmployerExperience[] = [
   {
     employer: profile.employer,
+    contributions: [
+      "Developed a versioned REST API with PHP and CodeIgniter and built Odoo ERP synchronization workflows.",
+      "Contributed to DOKU payment gateway integration, including virtual accounts and reconciliation.",
+      "Improved MySQL queries, caching, and web resource loading to optimize performance.",
+      "Strengthened application security through authentication, access controls, input validation, and bot protection.",
+      "Developed procurement automation for SLA monitoring, reminders, and Google Sheets reporting.",
+      "Configured GitHub Actions checks for code quality, security, and performance.",
+    ],
     phases: [
       {
         role: "Web Developer",
         status: "Full-time",
-        period: { start: { dateTime: "2023", label: "2023" }, end: "present" },
-        summary: profile.workSummary,
+        period: { start: fullTimeStart, end: "present" },
       },
       {
+        role: "Web Developer",
         status: "Part-time and probation",
-        period: { start: { dateTime: "2022", label: "From 2022" } },
-        summary:
-          "I continued with the same employer after the internship and before the full-time role.",
+        period: { start: employmentTransition, end: fullTimeStart },
       },
       {
+        role: "Web Developer Intern",
         status: "Internship",
         period: {
           start: { dateTime: "2022-03", label: "March 2022" },
-          end: { dateTime: "2022-06", label: "June 2022" },
+          end: employmentTransition,
         },
       },
     ],
   },
   {
-    employer: { name: "PT Nusantara Global Inovasi" },
+    employer: { name: "PT. Nusantara Global Inovasi" },
     phases: [
       {
+        role: "Student Intern",
         status: "Internship",
         period: {
           start: { dateTime: "2021-05", label: "May 2021" },
@@ -88,7 +111,7 @@ export const workExperience = [
       },
     ],
   },
-] satisfies readonly EmployerExperience[];
+];
 
 export const education = [
   {
@@ -101,7 +124,7 @@ export const education = [
   },
   {
     institution: "SMK Negeri 7 Semarang",
-    program: "Vocational secondary education",
+    program: "Information Systems, Networks, and Applications",
     period: {
       start: { dateTime: "2018-07", label: "July 2018" },
       end: { dateTime: "2022-06", label: "June 2022" },
@@ -110,20 +133,56 @@ export const education = [
 ] satisfies readonly EducationEntry[];
 
 export const skillGroups = [
-  { title: "Backend", skills: ["PHP", "CodeIgniter 3", "Laravel"] },
-  { title: "Frontend", skills: ["HTML", "CSS", "JavaScript"] },
-  { title: "Database", skills: ["MySQL"] },
   {
-    title: "Tools and infrastructure",
-    skills: ["Git", "GitHub", "GitHub Actions"],
+    title: "Languages and web technologies",
+    skills: ["PHP", "JavaScript", "SQL", "HTML", "CSS"],
   },
   {
-    title: "Integration and security",
+    title: "Frameworks and libraries",
+    skills: ["CodeIgniter 3", "Bootstrap", "jQuery"],
+  },
+  {
+    title: "Database and performance",
     skills: [
-      "REST APIs",
-      "ERP and payment integrations",
-      "Web application security",
-      "Performance optimization",
+      "MySQL",
+      "Query optimization",
+      "Indexing",
+      "Caching",
+      "Lighthouse",
     ],
   },
+  {
+    title: "Backend and integrations",
+    skills: [
+      "REST APIs",
+      "JWT authentication",
+      "Payment gateway and ERP integration",
+      "AI API integration",
+      "Model Context Protocol (MCP)",
+    ],
+  },
+  {
+    title: "Infrastructure and DevOps",
+    skills: ["Linux", "Nginx", "Docker", "cPanel", "GitHub Actions"],
+  },
+  { title: "Web security", skills: ["Application security", "Cloudflare WAF"] },
+  { title: "Development tools", skills: ["Git", "GitHub", "Composer"] },
 ] satisfies readonly SkillGroup[];
+
+export const professionalTraining = [
+  {
+    title: "CCNAv7: Introduction to Networks",
+    provider: "Cisco Networking Academy",
+    year: 2024,
+  },
+  { title: "Docker for DevOps", provider: "ADINUSA", year: 2021 },
+  { title: "Linux System Administration", provider: "ADINUSA", year: 2021 },
+] satisfies readonly TrainingCourse[];
+
+export const achievements = [
+  {
+    title: "Third place, Artificial Intelligence",
+    event: "Lomba Kompetensi Siswa (LKS)",
+    year: 2020,
+  },
+] satisfies readonly Achievement[];

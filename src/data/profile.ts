@@ -1,12 +1,12 @@
 export const profile = {
   name: "Ardhan Kurniawan",
-  positioning: "Web Developer / Backend Developer",
+  positioning: "Web Developer – Backend Development",
   summary:
-    "I build and maintain web applications, with a focus on backend development, API integrations, security, and performance.",
+    "I build, maintain, and optimize e-commerce platforms and internal business applications, with a focus on backend development.",
   employer: {
     name: "Delovery",
     formerName: "Meme Florist",
   },
   workSummary:
-    "I work on PHP applications using CodeIgniter 3 and MySQL. My experience includes REST APIs, ERP and payment integrations, and work on application security and performance.",
+    "I work on PHP applications using CodeIgniter 3 and MySQL. I develop REST APIs and ERP integrations, contribute to payment integrations, and improve application security and performance.",
 } as const;
