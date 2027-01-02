@@ -1,0 +1,25 @@
+---
+import type { CareerPeriod } from "../../data/career";
+
+interface Props {
+  period: CareerPeriod;
+}
+
+const {
+  period: { start, end },
+} = Astro.props;
+---
+
+<p class="text-sm text-muted">
+  <time datetime={start.dateTime}>{start.label}</time>
+  {end && (
+    <>
+      {" – "}
+      {end === "present" ? (
+        "Present"
+      ) : (
+        <time datetime={end.dateTime}>{end.label}</time>
+      )}
+    </>
+  )}
+</p>

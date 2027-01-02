@@ -411,7 +411,7 @@ Recommended npm scripts (names contractual; implementations may vary):
 - [x] 01 — Repository & Astro Foundation
 - [x] 02 — Visual Tokens & Theme Engine
 - [x] 03 — Shared Layout & Responsive Navigation
-- [ ] 04 — Homepage
+- [x] 04 — Homepage
 - [ ] 05 — About, Skills & Experience
 - [ ] 06 — Typed Project Content & Asset Audit
 - [ ] 07 — Projects Directory

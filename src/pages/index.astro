@@ -3,12 +3,13 @@ import FeaturedProjects from "../components/home/FeaturedProjects.astro";
 import HomeCta from "../components/home/HomeCta.astro";
 import HomeHero from "../components/home/HomeHero.astro";
 import { additionalProjects, featuredProjects } from "../data/home-projects";
+import { profile } from "../data/profile";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="Ardhan Kurniawan | Web Developer / Backend Developer"
-  description="Ardhan Kurniawan's web development experience and selected academic projects."
+  title={`${profile.name} | ${profile.positioning}`}
+  description={`${profile.name}'s web development experience and selected academic projects.`}
 >
   <HomeHero
     projectCount={featuredProjects.length + additionalProjects.length}
@@ -23,9 +24,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       Web development experience
     </h2>
     <p class="mt-4 max-w-4xl text-muted sm:text-lg">
-      At Delovery (formerly Meme Florist), I work on PHP applications using
-      CodeIgniter 3 and MySQL. My experience includes REST APIs, ERP and payment
-      integrations, and work on application security and performance.
+      At {profile.employer.name} (formerly {profile.employer.formerName}),{" "}
+      {profile.workSummary}
     </p>
   </section>
 

@@ -94,9 +94,13 @@ taken place.
 
 ## Task 04 — Homepage
 
-Local implementation is on `feature/task-04-homepage` from `testing`
-at `def137b`. The Task 04 checkbox stays open until review and merge.
+Task 04 is complete. [PR #5](https://github.com/ArdhanKurniawan/ardhan-portfolio/pull/5)
+merged into `testing` on 2027-01-01. The PR head was `6c7038e` and the merge
+commit was [`0a8e448`](https://github.com/ArdhanKurniawan/ardhan-portfolio/commit/0a8e448b937e7aaca56d38fe4900797055cb4ace).
 
+- [PR CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53127947938)
+  passed on `6c7038e`. [Post-merge CI](https://github.com/ArdhanKurniawan/ardhan-portfolio/actions/runs/53128210457)
+  passed on `testing` at `0a8e448`.
 - The Home page uses the approved desktop and mobile Home frames. It retains
   the hero, desktop summary panel, three accent-topped cards, additional
   project links, experience summary, and closing contact panel. The layout
@@ -127,5 +131,50 @@ at `def137b`. The Task 04 checkbox stays open until review and merge.
   the static build produced the same four routes. No package or lockfile
   changes were needed.
 
-Four full-page screenshots are kept locally. Remote CI and deployment remain
-pending.
+Four full-page screenshots are kept locally. The CV download is deferred
+to Task 09 until an approved public PDF is available. Production has not
+been deployed.
+
+## Task 05 — About, Skills & Experience
+
+Local implementation is on `feature/task-05-about-experience` from
+`testing` at `0a8e448`. The Task 05 checkbox stays open until review and merge.
+
+- The About page follows the approved desktop and mobile frames in both
+  palettes. It retains the professional introduction, three accent-sided
+  focus cards, education, and skills. The timeline, training, and award
+  use the existing spacing, typography, and semantic color tokens.
+- Master CV reconciliation **PASS**. Both pages of the owner-supplied
+  final Master CV 2027, approved on December 31, 2026, were reviewed.
+  The initial local implementation predated the agent's access to the PDF.
+- Home and About share the CV's “Web Developer – Backend Development”
+  positioning and one employer record for Delovery, formerly Meme Florist.
+  The CV records the Delovery internship from March to June 2022, the
+  Web Developer entry from June 2022, and the full-time start in April 2023. The timeline uses those months as phase boundaries and keeps the
+  May–December 2021 Student Intern entry at PT. Nusantara Global Inovasi
+  separate. About summarizes selected contributions at the employer level.
+- Informatics at Universitas Semarang remains in progress from September 2023.
+  The SMK Negeri 7 Semarang entry names Information Systems, Networks, and
+  Applications. The skills are grouped from the CV's technical skills section.
+- Professional training lists Cisco Networking Academy's CCNAv7:
+  Introduction to Networks (2024), ADINUSA's Docker for DevOps (2021),
+  and ADINUSA's Linux System Administration (2021). Achievements lists
+  the CV's third-place LKS award in Artificial Intelligence (2020).
+- The private PDF stays outside the repository. The public PDF,
+  Download CV link, and Contact integration are deferred to Task 09
+  and require an approved distributable artifact.
+- Three focused tests cover the shared employer and phase boundaries,
+  ongoing education and the vocational program, and training records.
+  Chrome verified Home and About in Light and Dark at 320, 360, 390,
+  768, 1024, and 1440 px, including content, semantic dates, and wrapping.
+- The local CI command `npm run verify` passed on Node 24.24.0 and npm 11.6.2.
+  Prettier and ESLint passed, Astro reported zero diagnostics, all 12 Node
+  tests passed, and the build produced four static pages.
+- Chrome preview under `/ardhan-portfolio/` verified both routes at 390
+  and 1440 px in Light and Dark. It verified the skip link, Escape with
+  focus return, the Experience anchor, the active About link, saved theme
+  across routes, System changes, reduced motion, and the base-prefixed
+  Inter font. The preview reported no authored asset errors, runtime
+  exceptions, or third-party requests.
+
+Screenshots are kept locally. Remote CI and deployment remain pending.
